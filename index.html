@@ -43,7 +43,7 @@ body { background: var(--bg); color: var(--fg); font-family: var(--body); font-s
 .eyebrow { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 h1 { font-family: var(--display); font-weight: 900; font-size: clamp(48px, 11vw, 96px); line-height: .9; margin: 6px 0 0; text-wrap: balance; letter-spacing: .01em; }
 h1 span { color: var(--accent); }
-.sub { color: var(--muted); margin: 10px 0 0; }
+.sub { color: var(--muted); margin: 10px 0 0; max-width: 60ch; }
 
 .sign {
   background: var(--fg); color: var(--bg);
@@ -94,6 +94,16 @@ h1 span { color: var(--accent); }
 .panel { display: grid; gap: 28px; }
 .panel > .sub { margin: 0; }
 
+@media (max-width: 480px) { .tab { padding: 12px 12px; letter-spacing: .05em; font-size: 13px; } }
+
+/* Aba Dia a dia */
+#dia .day-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
+#dia .day-head span { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+#dia .sched { list-style: none; margin: 0; padding: 0 0 0 12px; border-left: 3px solid var(--line); display: grid; gap: 12px; }
+#dia .route.hl .sched { border-color: var(--accent); }
+#dia .sched li { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 12px; align-items: baseline; }
+#dia .sched .t { font-family: var(--display); font-weight: 900; font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+
 /* Aba Valores */
 #valores .price { display: flex; align-items: flex-start; gap: 6px; color: var(--accent); }
 #valores .price .cur, #valores .price .cents { font-family: var(--display); font-weight: 900; font-size: clamp(28px, 6vw, 48px); line-height: 1; margin-top: .35em; }
@@ -118,15 +128,10 @@ h1 span { color: var(--accent); }
 @media (max-width: 480px) { #valores .parts small { font-size: 10px; letter-spacing: .04em; } #valores .parts { gap: 8px; } }
 #valores .stop.tx { border-color: var(--sun); }
 #valores .stop .kid { margin: 8px 0 0; font-size: 14px; font-weight: 700; color: var(--fg); }
+#valores .calc { margin: 0; font-size: 14px; line-height: 1.5; opacity: .85; font-variant-numeric: tabular-nums; }
 #valores .barnote { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 #valores .barnote span { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
 #valores .barnote i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-#valores .lines { display: grid; gap: 6px; font-variant-numeric: tabular-nums; }
-#valores .line { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); }
-#valores .line span { min-width: 0; }
-#valores .line b { color: var(--fg); font-weight: 700; white-space: nowrap; }
-#valores .line.grand { border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 4px; color: var(--fg); align-items: baseline; }
-#valores .line.grand b { font-family: var(--display); font-weight: 900; font-size: clamp(32px, 9vw, 40px); line-height: 1; color: var(--accent); }
 </style>
 </head>
 <body>
@@ -139,6 +144,7 @@ h1 span { color: var(--accent); }
 
   <div class="tabs" role="tablist" aria-label="Seções">
     <button class="tab" role="tab" id="tab-roteiro" aria-controls="roteiro" aria-selected="true">Roteiro</button>
+    <button class="tab" role="tab" id="tab-dia" aria-controls="dia" aria-selected="false" tabindex="-1">Dia a dia</button>
     <button class="tab" role="tab" id="tab-valores" aria-controls="valores" aria-selected="false" tabindex="-1">Valores</button>
   </div>
 
@@ -194,69 +200,95 @@ h1 span { color: var(--accent); }
   </section>
   </section>
 
+  <section class="panel" id="dia" role="tabpanel" aria-labelledby="tab-dia" hidden>
+    <p class="sub">Programação e horários de cada dia, de 22 a 25 de janeiro de 2027.</p>
+
+    <div class="slot"></div>
+
+    <section class="route">
+      <div class="day-head"><h2>Sexta, 22 jan</h2><span>Deslocamento</span></div>
+      <ol class="sched">
+        <li><span class="t">04:00</span><span>Saída de São Luís (no máximo às 05:00)</span></li>
+        <li><span class="t">08:00</span><span>Parada em Barreirinhas para o café da manhã</span></li>
+        <li><span class="t">15:15</span><span>Previsão de chegada em Jijoca e transfer 4x4 para a Vila</span></li>
+        <li><span class="t">Fim da tarde</span><span>Check-in na Pousada Villa Tomasi, pôr do sol e jantar na Vila</span></li>
+      </ol>
+    </section>
+
+    <section class="route hl">
+      <div class="day-head"><h2>Sábado, 23 jan</h2><span>Passeio Lado Leste</span></div>
+      <ol class="sched">
+        <li><span class="t">09:00</span><span>Saída para o passeio Lado Leste: Árvore da Preguiça, Praia do Preá, Buraco Azul e Lagoa do Paraíso</span></li>
+        <li><span class="t">Fim do dia</span><span>Retorno para a pousada e noite livre na Vila</span></li>
+      </ol>
+    </section>
+
+    <section class="route hl">
+      <div class="day-head"><h2>Domingo, 24 jan</h2><span>Passeio Lado Oeste</span></div>
+      <ol class="sched">
+        <li><span class="t">09:00</span><span>Saída para o passeio Lado Oeste: Mangue Seco, balsa, dunas e Lagoa de Tatajuba</span></li>
+        <li><span class="t">Fim do dia</span><span>Retorno para a pousada, pôr do sol e noite livre na Vila</span></li>
+      </ol>
+    </section>
+
+    <section class="route">
+      <div class="day-head"><h2>Segunda, 25 jan</h2><span>Retorno</span></div>
+      <ol class="sched">
+        <li><span class="t">08:00</span><span>Check-out na pousada e transfer 4x4 para Jijoca</span></li>
+        <li><span class="t">09:00</span><span>Retorno para São Luís</span></li>
+      </ol>
+    </section>
+  </section>
+
   <section class="panel" id="valores" role="tabpanel" aria-labelledby="tab-valores" hidden>
     <p class="sub">Quanto custa a viagem de 22 a 25 de janeiro: travessia, passeios e pousada.</p>
 
     <section class="sign">
       <div class="label">Cada um paga</div>
-      <div class="price" aria-label="R$ 735,50"><span class="cur">R$</span><span class="big">735</span><span class="cents">,50</span></div>
-      <p class="note">* O valor dos passeios não está incluso.</p>
+      <div class="price" aria-label="R$ 771,50"><span class="cur">R$</span><span class="big">771</span><span class="cents">,50</span></div>
+      <p class="note">Já inclui a travessia e os dois passeios.</p>
       <div class="parts">
-        <div class="unit"><div class="num">294</div><small>deslocamento</small></div>
-        <div class="unit"><div class="num">400</div><small>hospedagem</small></div>
-        <div class="unit"><div class="num">41,50</div><small>taxa de turismo</small></div>
+        <div class="unit"><div class="num">R$ 330</div><small>deslocamento</small></div>
+        <div class="unit"><div class="num">R$ 400</div><small>hospedagem</small></div>
+        <div class="unit"><div class="num">R$ 41,50</div><small>taxa de turismo</small></div>
       </div>
+      <p class="calc">Deslocamento: R$ 1.650,00 ÷ 5 pessoas = R$ 330,00<br>Total: R$ 330,00 + R$ 400,00 + R$ 41,50 = R$ 771,50</p>
     </section>
 
     <div class="slot"></div>
 
     <section class="route">
-      <div class="route-head"><h2>Deslocamento</h2><span class="tot">R$ 1.470,00</span></div>
+      <div class="route-head"><h2>Deslocamento</h2><span class="tot">R$ 1.650,00</span></div>
       <div class="stops">
         <div class="stop">
-          <b>Travessia privada</b><div class="v">R$ 400</div><span>ida e volta</span>
-          <ul><li><span>Jijoca → Vila Jeri</span><span>R$ 200</span></li><li><span>Vila Jeri → Jijoca</span><span>R$ 200</span></li></ul>
+          <b>Travessia privada</b><div class="v">R$ 500</div><span>ida e volta</span>
+          <ul><li><span>Jijoca → Vila Jeri</span></li><li><span>Vila Jeri → Jijoca</span></li></ul>
         </div>
         <div class="stop hl">
-          <b>Passeio Lado Leste</b><div class="v">R$ 500</div><span>Sábado, 23 jan</span>
-          <ul><li><span>Valor do passeio</span><span>R$ 500</span></li></ul>
+          <b>Passeio Lado Leste</b><div class="v">R$ 550</div><span>Sábado, 23 jan</span>
         </div>
         <div class="stop hl">
-          <b>Passeio Lado Oeste</b><div class="v">R$ 570</div><span>Domingo, 24 jan</span>
-          <ul><li><span>Valor do passeio</span><span>R$ 500</span></li><li><span>Travessia da balsa</span><span>R$ 70</span></li></ul>
+          <b>Passeio Lado Oeste</b><div class="v">R$ 600</div><span>Domingo, 24 jan</span>
         </div>
       </div>
-      <div class="bar" role="img" aria-label="R$ 1.070 em passeios e R$ 400 em travessia"><i class="a" style="flex-basis:72.79%"></i><i class="c" style="flex-basis:27.21%"></i></div>
+      <div class="bar" role="img" aria-label="R$ 1.150 em passeios e R$ 500 em travessia"><i class="a" style="flex-basis:69.70%"></i><i class="c" style="flex-basis:30.30%"></i></div>
       <div class="barnote">
-        <span><i style="background:var(--accent)"></i>Passeios R$ 1.070,00</span>
-        <span><i style="background:var(--dune-2)"></i>Travessia R$ 400,00</span>
-        <span>Total com o Orlando: R$ 1.470,00</span>
+        <span><i style="background:var(--accent)"></i>Passeios</span>
+        <span><i style="background:var(--dune-2)"></i>Travessia</span>
       </div>
     </section>
 
     <section class="route">
-      <div class="route-head"><h2>Hospedagem</h2><span class="tot">R$ 400,00</span></div>
+      <div class="route-head"><h2>Hospedagem e taxa de turismo</h2></div>
       <div class="stops">
         <div class="stop lg"><b>Pousada Villa Tomasi</b><div class="v">R$ 400</div><span>valor por pessoa</span></div>
-      </div>
-    </section>
-
-    <section class="route">
-      <div class="route-head"><h2>Taxa de turismo</h2><span class="tot">R$ 41,50</span></div>
-      <div class="stops">
         <div class="stop tx"><b>Taxa de Turismo Sustentável (TTS)</b><div class="v">R$ 41,50</div><span>por pessoa, obrigatória para entrar na Vila de Jericoacoara. Valor fixo, vale para até 10 dias no vilarejo.</span><p class="kid">Crianças de até 12 anos são isentas somente da taxa turística.</p></div>
       </div>
     </section>
 
     <section class="route">
-      <div class="route-head"><h2>Total individual</h2></div>
-      <div class="lines">
-        <div class="line"><span>Deslocamento (R$ 1.470,00 ÷ 5)</span><b>R$ 294,00</b></div>
-        <div class="line"><span>Hospedagem</span><b>R$ 400,00</b></div>
-        <div class="line"><span>Taxa de Turismo Sustentável</span><b>R$ 41,50</b></div>
-        <div class="line grand"><span>Total por pessoa</span><b>R$ 735,50</b></div>
-      </div>
-      <div class="bar" role="img" aria-label="Deslocamento R$ 294,00, hospedagem R$ 400,00, taxa de turismo R$ 41,50"><i class="a" style="flex-basis:39.97%"></i><i class="b" style="flex-basis:54.39%"></i><i class="d" style="flex-basis:5.64%"></i></div>
+      <div class="route-head"><h2>Como se divide o valor por pessoa</h2></div>
+      <div class="bar" role="img" aria-label="Deslocamento R$ 330,00, hospedagem R$ 400,00, taxa de turismo R$ 41,50"><i class="a" style="flex-basis:42.77%"></i><i class="b" style="flex-basis:51.85%"></i><i class="d" style="flex-basis:5.38%"></i></div>
       <div class="barnote">
         <span><i style="background:var(--accent)"></i>Deslocamento</span>
         <span><i style="background:var(--lagoon)"></i>Hospedagem</span>
@@ -366,7 +398,7 @@ h1 span { color: var(--accent); }
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
   var horizon = document.querySelector(".horizon");
   function show(name, focus) {
-    if (name !== "valores") name = "roteiro";
+    if (name !== "valores" && name !== "dia") name = "roteiro";
     tabs.forEach(function (t) {
       var on = t.getAttribute("aria-controls") === name;
       t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
