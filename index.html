@@ -96,7 +96,7 @@ h1 span { color: var(--accent); }
 
 @media (max-width: 480px) { .tab { padding: 12px 12px; letter-spacing: .05em; font-size: 13px; } }
 
-/* Aba Dia a dia */
+/* Aba Roteiro */
 #dia .day-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
 #dia .day-head span { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 #dia .sched { list-style: none; margin: 0; padding: 0 0 0 12px; border-left: 3px solid var(--line); display: grid; gap: 12px; }
@@ -132,6 +132,30 @@ h1 span { color: var(--accent); }
 #valores .barnote { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 #valores .barnote span { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
 #valores .barnote i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+#extras h3 { margin: 4px 0 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+#extras .rules { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 15px; }
+#extras .xnote { margin: 0; color: var(--muted); font-size: 14px; }
+
+/* Aba Checklist */
+#checklist .tally { display: flex; align-items: baseline; gap: 12px; }
+#checklist .tally .num { color: var(--accent); }
+#checklist .tally .of { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 6vw, 40px); line-height: 1; }
+#checklist .sign .bar { background: color-mix(in srgb, var(--bg) 22%, transparent); }
+#checklist .route-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+#checklist .cnt { color: var(--muted); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#checklist .items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 24px; }
+#checklist label { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 0; cursor: pointer; }
+#checklist input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--accent); cursor: pointer; }
+#checklist input:focus-visible, #checklist .reset:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#checklist input:checked + span { color: var(--muted); text-decoration: line-through; }
+#checklist label small { display: block; color: var(--muted); font-size: 14px; line-height: 1.4; }
+#checklist .reset { justify-self: start; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--fg); font: 700 14px/1 var(--body); cursor: pointer; }
+#checklist .reset:hover { border-color: var(--muted); }
+@media (max-width: 480px) {
+  .tabs { justify-self: stretch; grid-auto-columns: auto; gap: 2px; }
+  .tab { padding: 14px 4px; letter-spacing: 0; font-size: 12px; white-space: nowrap; }
+}
 </style>
 </head>
 <body>
@@ -143,9 +167,10 @@ h1 span { color: var(--accent); }
   </header>
 
   <div class="tabs" role="tablist" aria-label="Seções">
-    <button class="tab" role="tab" id="tab-roteiro" aria-controls="roteiro" aria-selected="true">Roteiro</button>
-    <button class="tab" role="tab" id="tab-dia" aria-controls="dia" aria-selected="false" tabindex="-1">Dia a dia</button>
+    <button class="tab" role="tab" id="tab-roteiro" aria-controls="roteiro" aria-selected="true">Início</button>
+    <button class="tab" role="tab" id="tab-dia" aria-controls="dia" aria-selected="false" tabindex="-1">Roteiro</button>
     <button class="tab" role="tab" id="tab-valores" aria-controls="valores" aria-selected="false" tabindex="-1">Valores</button>
+    <button class="tab" role="tab" id="tab-checklist" aria-controls="checklist" aria-selected="false" tabindex="-1">Checklist</button>
   </div>
 
   <section class="panel" id="roteiro" role="tabpanel" aria-labelledby="tab-roteiro">
@@ -206,35 +231,35 @@ h1 span { color: var(--accent); }
     <div class="slot"></div>
 
     <section class="route">
-      <div class="day-head"><h2>Sexta, 22 jan</h2><span>Deslocamento</span></div>
+      <div class="day-head"><h2>Dia 1: 22/01 (Sex)</h2><span>Deslocamento</span></div>
       <ol class="sched">
-        <li><span class="t">04:00</span><span>Saída de São Luís (no máximo às 05:00)</span></li>
-        <li><span class="t">08:00</span><span>Parada em Barreirinhas para o café da manhã</span></li>
-        <li><span class="t">15:15</span><span>Previsão de chegada em Jijoca e transfer 4x4 para a Vila</span></li>
-        <li><span class="t">Fim da tarde</span><span>Check-in na Pousada Villa Tomasi, pôr do sol e jantar na Vila</span></li>
+        <li><span class="t">04:00</span><span>Saída de São Luís (no máximo 05:00)</span></li>
+        <li><span class="t">08:00</span><span>Parada em Barreirinhas para café da manhã (no máximo 1h de pausa)</span></li>
+        <li><span class="t">15:15</span><span>Previsão de chegada em Jijoca e transfer para a Vila</span></li>
+        <li><span class="t">Fim da tarde / Noite</span><span>Check-in na Pousada Villa Tomasi, pôr do sol e jantar na Vila</span></li>
       </ol>
     </section>
 
     <section class="route hl">
-      <div class="day-head"><h2>Sábado, 23 jan</h2><span>Passeio Lado Leste</span></div>
+      <div class="day-head"><h2>Dia 2: 23/01 (Sáb)</h2><span>Passeio Lado Leste</span></div>
       <ol class="sched">
-        <li><span class="t">09:00</span><span>Saída para o passeio Lado Leste: Árvore da Preguiça, Praia do Preá, Buraco Azul e Lagoa do Paraíso</span></li>
+        <li><span class="t">Manhã (09:00)</span><span>Saída para o passeio Lado Leste (Árvore da Preguiça, Praia do Preá, Buraco Azul, Lagun Beach e Lagoa do Paraíso)</span></li>
         <li><span class="t">Fim do dia</span><span>Retorno para a pousada e noite livre na Vila</span></li>
       </ol>
     </section>
 
     <section class="route hl">
-      <div class="day-head"><h2>Domingo, 24 jan</h2><span>Passeio Lado Oeste</span></div>
+      <div class="day-head"><h2>Dia 3: 24/01 (Dom)</h2><span>Passeio Lado Oeste</span></div>
       <ol class="sched">
-        <li><span class="t">09:00</span><span>Saída para o passeio Lado Oeste: Mangue Seco, balsa, dunas e Lagoa de Tatajuba</span></li>
+        <li><span class="t">Manhã (09:00)</span><span>Saída para o passeio Lado Oeste (Mangue Seco, balsa, dunas e Lagoa de Tatajuba)</span></li>
         <li><span class="t">Fim do dia</span><span>Retorno para a pousada, pôr do sol e noite livre na Vila</span></li>
       </ol>
     </section>
 
     <section class="route">
-      <div class="day-head"><h2>Segunda, 25 jan</h2><span>Retorno</span></div>
+      <div class="day-head"><h2>Dia 4: 25/01 (Seg)</h2><span>Retorno</span></div>
       <ol class="sched">
-        <li><span class="t">08:00</span><span>Check-out na pousada e transfer 4x4 para Jijoca</span></li>
+        <li><span class="t">08:00</span><span>Check-out na pousada e transfer para Jijoca</span></li>
         <li><span class="t">09:00</span><span>Retorno para São Luís</span></li>
       </ol>
     </section>
@@ -286,6 +311,27 @@ h1 span { color: var(--accent); }
       </div>
     </section>
 
+    <section class="route" id="extras">
+      <div class="route-head"><h2>Paradas que cobram à parte</h2></div>
+      <p class="xnote">Entrada por pessoa. Não entra nos R$ 771,50; cada um paga na hora.</p>
+      <h3>Lado Leste, sábado</h3>
+      <div class="stops">
+        <div class="stop hl"><b>Buraco Azul</b><div class="v">R$ 50</div><span>inteira. Meia: R$ 25</span></div>
+        <div class="stop hl"><b>Lagoa do Paraíso</b><div class="v">R$ 60</div><span>inteira, no Alchymist Club. Não tem meia.</span></div>
+        <div class="stop hl"><b>Lagun Beach</b><div class="v">R$ 40</div><span>inteira. Meia: R$ 20</span></div>
+      </div>
+      <h3>Quem paga meia</h3>
+      <ul class="rules">
+        <li>Estudantes, no Buraco Azul e no Lagun Beach.</li>
+      </ul>
+      <h3>Quem não paga</h3>
+      <ul class="rules">
+        <li><b>Crianças de até 12 anos:</b> taxa de turismo.</li>
+        <li><b>Crianças de até 8 anos:</b> Buraco Azul e Lagun Beach.</li>
+        <li><b>Crianças de até 7 anos:</b> Alchymist Club.</li>
+      </ul>
+    </section>
+
     <section class="route">
       <div class="route-head"><h2>Como se divide o valor por pessoa</h2></div>
       <div class="bar" role="img" aria-label="Deslocamento R$ 330,00, hospedagem R$ 400,00, taxa de turismo R$ 41,50"><i class="a" style="flex-basis:42.77%"></i><i class="b" style="flex-basis:51.85%"></i><i class="d" style="flex-basis:5.38%"></i></div>
@@ -295,6 +341,73 @@ h1 span { color: var(--accent); }
         <span><i style="background:var(--sun)"></i>Taxa de turismo</span>
       </div>
     </section>
+  </section>
+  <section class="panel" id="checklist" role="tabpanel" aria-labelledby="tab-checklist" hidden>
+    <p class="sub">O que levar na mala. Cada um marca no próprio celular, e as marcações ficam salvas só nele.</p>
+
+    <section class="sign">
+      <div class="label">Já na mala</div>
+      <div class="tally" role="status"><span class="num" id="ck-n">0</span><span class="of">de <span id="ck-t">24</span> itens</span></div>
+      <div class="bar" aria-hidden="true"><i id="ck-fill"></i></div>
+    </section>
+
+    <div class="slot"></div>
+
+    <section class="route">
+      <div class="route-head"><h2>Documentos e dinheiro</h2><span class="cnt"></span></div>
+      <ul class="items">
+        <li><label><input type="checkbox" data-item="rg"><span>Documento com foto (RG ou CNH)</span></label></li>
+        <li><label><input type="checkbox" data-item="estudante"><span>Carteira de estudante (se tiver)</span></label></li>
+        <li><label><input type="checkbox" data-item="reserva"><span>Reserva da pousada salva no celular (Karol)</span></label></li>
+        <li><label><input type="checkbox" data-item="cartao"><span>Cartão físico e um pouco de dinheiro em espécie<small>A internet pode falhar na vila e nos passeios. Não conte só com Pix ou cartão no celular.</small></span></label></li>
+      </ul>
+    </section>
+
+    <section class="route">
+      <div class="route-head"><h2>Roupas</h2><span class="cnt"></span></div>
+      <ul class="items">
+        <li><label><input type="checkbox" data-item="banho"><span>Roupas de banho (2 ou 3)</span></label></li>
+        <li><label><input type="checkbox" data-item="leves"><span>Roupas leves para 4 dias</span></label></li>
+        <li><label><input type="checkbox" data-item="intimas"><span>Roupas íntimas e pijama</span></label></li>
+        <li><label><input type="checkbox" data-item="noite"><span>Roupa para sair à noite na vila</span></label></li>
+        <li><label><input type="checkbox" data-item="chinelo"><span>Chinelo ou sandália, a vila é toda de areia</span></label></li>
+      </ul>
+    </section>
+
+    <section class="route">
+      <div class="route-head"><h2>Sol e passeios</h2><span class="cnt"></span></div>
+      <ul class="items">
+        <li><label><input type="checkbox" data-item="protetor"><span>Protetor solar e protetor labial</span></label></li>
+        <li><label><input type="checkbox" data-item="oculos"><span>Óculos de sol</span></label></li>
+        <li><label><input type="checkbox" data-item="bone"><span>Boné ou chapéu</span></label></li>
+        <li><label><input type="checkbox" data-item="uv"><span>Camisa com proteção UV (se tiver)</span></label></li>
+        <li><label><input type="checkbox" data-item="toalha"><span>Toalha</span></label></li>
+        <li><label><input type="checkbox" data-item="garrafa"><span>Garrafa de água</span></label></li>
+        <li><label><input type="checkbox" data-item="bolsa"><span>Mochila pequena</span></label></li>
+      </ul>
+    </section>
+
+    <section class="route">
+      <div class="route-head"><h2>Higiene e saúde</h2><span class="cnt"></span></div>
+      <ul class="items">
+        <li><label><input type="checkbox" data-item="higiene"><span>Escova, pasta, desodorante e itens de banho</span></label></li>
+        <li><label><input type="checkbox" data-item="cabelo"><span>Pente, creme e elástico de cabelo</span></label></li>
+        <li><label><input type="checkbox" data-item="remedios"><span>Remédios de uso pessoal</span></label></li>
+        <li><label><input type="checkbox" data-item="hidratante"><span>Hidratante</span></label></li>
+        <li><label><input type="checkbox" data-item="perfume"><span>Perfume</span></label></li>
+      </ul>
+    </section>
+
+    <section class="route">
+      <div class="route-head"><h2>Eletrônicos e estrada</h2><span class="cnt"></span></div>
+      <ul class="items">
+        <li><label><input type="checkbox" data-item="carregador"><span>Celular e carregador</span></label></li>
+        <li><label><input type="checkbox" data-item="powerbank"><span>Carregador portátil (Tomaz)</span></label></li>
+        <li><label><input type="checkbox" data-item="mala"><span>Mala pequena ou mochila, o espaço na Spin é curto</span></label></li>
+      </ul>
+    </section>
+
+    <button class="reset" type="button" id="ck-reset">Desmarcar tudo</button>
   </section>
 </main>
 
@@ -398,7 +511,7 @@ h1 span { color: var(--accent); }
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
   var horizon = document.querySelector(".horizon");
   function show(name, focus) {
-    if (name !== "valores" && name !== "dia") name = "roteiro";
+    if (name !== "valores" && name !== "dia" && name !== "checklist") name = "roteiro";
     tabs.forEach(function (t) {
       var on = t.getAttribute("aria-controls") === name;
       t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
@@ -421,6 +534,42 @@ h1 span { color: var(--accent); }
   });
   window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
   show(location.hash.slice(1));
+})();
+</script>
+
+<script>
+(function () {
+  var KEY = "jeri-checklist";
+  var root = document.getElementById("checklist");
+  var boxes = Array.prototype.slice.call(root.querySelectorAll("input[data-item]"));
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) {}
+  if (!Array.isArray(saved)) saved = [];
+  boxes.forEach(function (b) { b.checked = saved.indexOf(b.dataset.item) !== -1; });
+
+  function update() {
+    var n = root.querySelectorAll("input:checked").length;
+    document.getElementById("ck-n").textContent = n;
+    document.getElementById("ck-t").textContent = boxes.length;
+    document.getElementById("ck-fill").style.width = (n / boxes.length * 100) + "%";
+    document.getElementById("ck-reset").hidden = n === 0;
+    root.querySelectorAll(".route").forEach(function (g) {
+      g.querySelector(".cnt").textContent = g.querySelectorAll("input:checked").length + " de " + g.querySelectorAll("input").length;
+    });
+  }
+  function save() {
+    var ids = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.dataset.item; });
+    try { localStorage.setItem(KEY, JSON.stringify(ids)); } catch (e) {}
+    update();
+  }
+  root.addEventListener("change", save);
+  document.getElementById("ck-reset").addEventListener("click", function () {
+    if (!confirm("Desmarcar todos os itens?")) return;
+    boxes.forEach(function (b) { b.checked = false; });
+    save();
+    boxes[0].focus();
+  });
+  update();
 })();
 </script>
 </body>
